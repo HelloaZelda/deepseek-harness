@@ -62,7 +62,7 @@ diff --git a/lib/client.js b/lib/client.js
 -        expectedRevision: page.revision
 -      }));
 -      setPage(parsePage(view.value, view.revision));
-+      const view = unwrap(await api.settings.replace(SECTION_NS, wireSection(page, keyMode), page.revision));
++      const view = unwrap(await api.settings.replace(SECTION_NS, wireSection(page, keyMode), void 0));
 +      setPage(parsePage(view, view.revision));
 
 diff --git a/lib/client.js b/lib/client.js
