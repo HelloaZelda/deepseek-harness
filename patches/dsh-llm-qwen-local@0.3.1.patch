@@ -1,0 +1,31 @@
+diff --git a/lib/translate.js b/lib/translate.js
+index 985d3f39ba214881999b19365639d98ca3580826..f12f8a2f065bcac9fc312721ba3eebcdc26641af 100644
+--- a/lib/translate.js
++++ b/lib/translate.js
+@@ -9,7 +9,7 @@
+  *
+  * @module dsh-llm-qwen-local/translate
+  */
+-import { CallId, EMPTY_RESPONSE_CODE, LlmError } from '@deepseek-ai/dsh-llm';
++import { ToolCallId, EMPTY_RESPONSE_CODE, LlmError } from '@deepseek-ai/dsh-llm';
+ import { DONE } from './sse.js';
+ /**
+  * Map the wire finish_reason vocabulary to the harness FinishReason.
+@@ -62,7 +62,7 @@ function closeBlock(block) {
+         case 'tool-call':
+             return {
+                 type: 'tool-call',
+-                id: CallId(block.callId ?? ''),
++                id: ToolCallId(block.callId ?? ''),
+                 name: block.name ?? '',
+                 arguments: block.text,
+             };
+@@ -177,7 +177,7 @@ export async function* translate(payloads) {
+                 yield {
+                     type: 'tool-call-delta',
+                     index: block.index,
+-                    id: CallId(block.callId ?? ''),
++                    id: ToolCallId(block.callId ?? ''),
+                     ...block.name !== undefined ? { name: block.name } : {},
+                     argumentsDelta: fragment,
+                 };
