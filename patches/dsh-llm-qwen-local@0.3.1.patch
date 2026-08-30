@@ -6,7 +6,7 @@ index a947ddbca627ede2b4f9d95d20a5439377f224fc..d63835548e46ffd3c56ed5e6cb7ede36
  };
  // src/client/index.tsx
 -var inject = ["slots", "locale", "connection", "remote"];
-+var inject = ["slots", "locale", "remote", "remote.settings", "remote.credentials"];
++var inject = ["slots", "locale", "remote", "remote.settings", "remote.credentials", "remote.llm"];
  function apply(ctx) {
    ctx.effect(() => {
      const offZh = ctx.locale.register(LOCALE_NS, "zh", zh);
