@@ -4,7 +4,6 @@ index a947ddbca627ede2b4f9d95d20a5439377f224fc..d63835548e46ffd3c56ed5e6cb7ede36
 +++ b/lib/client.js
 @@ -863,7 +863,7 @@ var en = {
  };
-
  // src/client/index.tsx
 -var inject = ["slots", "locale", "connection", "remote"];
 +var inject = ["slots", "locale", "remote", "remote.settings", "remote.credentials"];
@@ -24,6 +23,13 @@ index a947ddbca627ede2b4f9d95d20a5439377f224fc..d63835548e46ffd3c56ed5e6cb7ede36
      remote: ctx.remote,
      t
    });
+diff --git a/lib/client.js b/lib/client.js
+--- a/lib/client.js
++++ b/lib/client.js
+@@ -215,7 +215,7 @@
+-      const described = unwrap(await api.settings.describe({}));
++      const described = unwrap(await api.settings.describe());
+
 diff --git a/lib/translate.js b/lib/translate.js
 index 985d3f39ba214881999b19365639d98ca3580826..f12f8a2f065bcac9fc312721ba3eebcdc26641af 100644
 --- a/lib/translate.js
