@@ -30,6 +30,41 @@ diff --git a/lib/client.js b/lib/client.js
 -      const described = unwrap(await api.settings.describe({}));
 +      const described = unwrap(await api.settings.describe());
 
+diff --git a/lib/client.js b/lib/client.js
+--- a/lib/client.js
++++ b/lib/client.js
+@@ -197,7 +197,7 @@
+-  if (!response.result.ok) throw new Error(response.result.error.message);
+-  return response.result.value;
++  if (!response.ok) throw new Error(response.error.message);
++  return response.value;
+@@ -218,7 +218,7 @@
+-      const described = unwrap(await api.settings.describe({}));
++      const described = unwrap(await api.settings.describe());
+@@ -228,7 +228,7 @@
+-      const creds = unwrap(await api.credentials.describe({ refs: [ref] }));
++      const creds = unwrap(await api.credentials.describe([ref]));
+@@ -283,8 +283,8 @@
+-      const result = unwrap(await api.llm.discoverModels(request));
+-      const found = result.models;
++      const result = unwrap(await api.llm.discoverModels(SECTION_NS, request));
++      const found = result;
+@@ -332,10 +332,10 @@
+-        unwrap(await api.credentials.unset({ ref }));
++        unwrap(await api.credentials.unset(ref));
+@@ -335,7 +335,7 @@
+-        unwrap(await api.credentials.set({ ref, value: keyDraft }));
++        unwrap(await api.credentials.set(ref, keyDraft));
+@@ -338,11 +338,7 @@
+-      const view = unwrap(await api.settings.replace({
+-        ns: SECTION_NS,
+-        section: wireSection(page, keyMode),
+-        expectedRevision: page.revision
+-      }));
+-      setPage(parsePage(view.value, view.revision));
++      const view = unwrap(await api.settings.replace(SECTION_NS, wireSection(page, keyMode), page.revision));
++      setPage(parsePage(view, view.revision));
+
 diff --git a/lib/translate.js b/lib/translate.js
 index 985d3f39ba214881999b19365639d98ca3580826..f12f8a2f065bcac9fc312721ba3eebcdc26641af 100644
 --- a/lib/translate.js
