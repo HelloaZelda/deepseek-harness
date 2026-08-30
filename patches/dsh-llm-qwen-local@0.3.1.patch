@@ -1,3 +1,20 @@
+diff --git a/lib/client.js b/lib/client.js
+index a947ddbca627ede2b4f9d95d20a5439377f224fc..725640853725573842bb80ca0fe46e02625acaee 100644
+--- a/lib/client.js
++++ b/lib/client.js
+@@ -873,10 +873,10 @@ function apply(ctx) {
+       offEn();
+     };
+   }, "dsh-llm-qwen-local: copy dictionaries");
+-  const connection = ctx.get("connection");
++  const api = ctx.remote;
+   const t = ctx.locale.bind(LOCALE_NS);
+   const injected = () => ({
+-    api: connection.api,
++    api,
+     remote: ctx.remote,
+     t
+   });
 diff --git a/lib/translate.js b/lib/translate.js
 index 985d3f39ba214881999b19365639d98ca3580826..f12f8a2f065bcac9fc312721ba3eebcdc26641af 100644
 --- a/lib/translate.js
